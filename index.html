@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Маджента — студия печати, Красноярск</title>
+<meta name="description" content="Печати, штампы, факсимиле в Красноярске: по эскизу, по оттиску, в день обращения. Крупской 26Б.">
+<meta name="theme-color" content="#170D1B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;600;800&family=PT+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#170D1B;
+  --bg2:#1F1224;
+  --bg3:#29172F;
+  --ink:#F3ECF2;
+  --muted:#A493A9;
+  --pink:#E6438C;
+  --pink2:#F2669F;
+  --line:#34203A;
+  --gut:clamp(18px,4.4vw,78px);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --r:3px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:'Onest',system-ui,sans-serif;font-weight:300;
+  font-size:clamp(15.5px,1.02vw,17px);line-height:1.62;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--pink);color:#fff}
+a:focus-visible,button:focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:3px}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto 0;z-index:90;display:flex;align-items:center;justify-content:space-between;
+  gap:20px;padding:20px var(--gut);transition:.45s var(--ease)}
+.nav.on{background:rgba(23,13,27,.86);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding-top:12px;padding-bottom:12px}
+.mark{font-weight:600;font-size:17px;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.mark::before{content:'';width:9px;height:9px;background:var(--pink);transform:rotate(45deg);display:block}
+.nav-links{display:flex;gap:25px;list-style:none}
+.nav-links a{font-size:13.5px;color:var(--muted);transition:.28s;padding:6px 0;position:relative}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--pink);transition:width .32s var(--ease)}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a:hover::after{width:100%}
+.tel{font-size:13.5px;color:var(--ink);white-space:nowrap;letter-spacing:.02em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 26px;
+  border-radius:var(--r);font-size:14px;font-weight:600;font-family:'Onest',sans-serif;
+  transition:.3s var(--ease);border:1px solid transparent;cursor:pointer}
+.btn-fill{background:var(--pink);color:#fff}
+.btn-fill:hover{background:#F2439A;transform:translateY(-2px)}
+.btn-line{border-color:var(--line);color:var(--ink)}
+.btn-line:hover{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;
+  flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.burger span{width:22px;height:1.5px;background:var(--ink);display:block}
+
+/* HERO */
+.hero{min-height:100svh;display:flex;align-items:center;padding:clamp(110px,14vh,170px) var(--gut) clamp(50px,7vh,86px);
+  position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;width:80vw;height:80vw;right:-28vw;top:-20vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(230,67,140,.19),transparent 62%);pointer-events:none}
+.hero::after{content:'';position:absolute;inset:0;
+  background-image:linear-gradient(to right,rgba(52,32,58,.35) 1px,transparent 1px),
+                   linear-gradient(to bottom,rgba(52,32,58,.35) 1px,transparent 1px);
+  background-size:72px 72px;mask-image:radial-gradient(circle at 80% 20%,#000,transparent 68%);pointer-events:none}
+.hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,5vw,76px);align-items:center;width:100%}
+.eyebrow{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--pink);
+  display:flex;align-items:center;gap:13px;margin-bottom:22px}
+.eyebrow::before{content:'';width:36px;height:1px;background:var(--pink)}
+h1{font-family:'PT Serif',Georgia,serif;font-weight:400;font-size:clamp(36px,5.6vw,76px);
+  line-height:1.04;letter-spacing:-.025em;max-width:18ch}
+h1 em{font-style:italic;color:var(--pink)}
+.hero-lede{margin-top:24px;max-width:42ch;color:var(--muted);font-size:clamp(15.5px,1.22vw,18px);line-height:1.6}
+.hero-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero-facts{display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,54px);margin-top:38px;
+  padding-top:24px;border-top:1px solid var(--line)}
+.fact span{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.fact b{display:block;font-size:clamp(15px,1.5vw,19px);font-weight:600;letter-spacing:-.01em}
+
+/* печать-круг в hero */
+.stamp-wrap{position:relative;display:grid;place-items:center;aspect-ratio:1/1}
+.stamp{width:100%;max-width:430px;aspect-ratio:1/1;border-radius:50%;
+  border:2px solid var(--pink);display:grid;place-items:center;position:relative;
+  animation:spin 60s linear infinite;transform:rotate(-8deg)}
+.stamp::before{content:'';position:absolute;inset:14px;border:1px solid rgba(230,67,140,.45);border-radius:50%}
+.stamp::after{content:'';position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle,rgba(230,67,140,.08),transparent 70%)}
+.stamp-txt{text-align:center;position:relative;z-index:2}
+.stamp-txt b{display:block;font-family:'PT Serif',serif;font-weight:400;font-style:italic;
+  font-size:clamp(30px,3.6vw,50px);letter-spacing:-.01em;line-height:1;color:var(--ink)}
+.stamp-txt span{display:block;margin-top:12px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--pink)}
+.stamp-txt i{display:block;margin-top:8px;font-style:normal;font-size:11px;letter-spacing:.18em;color:var(--muted)}
+@keyframes spin{to{transform:rotate(352deg)}}
+.seal-mark{position:absolute;right:-6px;bottom:2%;width:clamp(86px,9vw,120px);aspect-ratio:1/1;border-radius:50%;
+  background:var(--pink);mix-blend-mode:screen;opacity:.13;filter:blur(2px);pointer-events:none}
+
+/* ТИКЕР */
+.ticker{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:15px 0;background:var(--bg2)}
+.ticker-track{display:flex;gap:40px;width:max-content;animation:marq 38s linear infinite}
+.ticker-track span{display:flex;align-items:center;gap:40px;font-size:13px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.ticker-track span::after{content:'';width:6px;height:6px;background:var(--pink);transform:rotate(45deg)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* СЕКЦИИ */
+.sec{padding:clamp(60px,8.4vw,120px) var(--gut)}
+.head{margin-bottom:clamp(28px,4.2vw,46px);max-width:62ch}
+.lbl{font-size:11px;letter-spacing:.23em;text-transform:uppercase;color:var(--pink);
+  display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.lbl::before{content:'';width:28px;height:1px;background:var(--pink)}
+h2{font-family:'PT Serif',Georgia,serif;font-weight:400;font-size:clamp(27px,3.9vw,52px);
+  line-height:1.08;letter-spacing:-.025em}
+h2 em{font-style:italic;color:var(--pink)}
+.head p{margin-top:15px;color:var(--muted);max-width:54ch}
+
+/* УСЛУГИ */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.5vw,20px)}
+.svc article{position:relative;padding:clamp(22px,2.7vw,32px);border:1px solid var(--line);border-radius:var(--r);
+  background:var(--bg2);overflow:hidden;transition:.45s var(--ease)}
+.svc article::before{content:'';position:absolute;inset:0;background:linear-gradient(150deg,rgba(230,67,140,.11),transparent 62%);
+  opacity:0;transition:opacity .45s var(--ease)}
+.svc article:hover{border-color:rgba(230,67,140,.5);transform:translateY(-4px)}
+.svc article:hover::before{opacity:1}
+.svc .n{font-family:'PT Serif',serif;font-style:italic;font-size:13px;color:var(--pink);display:block;margin-bottom:16px}
+.svc h3{font-size:clamp(17px,1.8vw,21px);font-weight:600;line-height:1.25;letter-spacing:-.01em;position:relative;z-index:1}
+.svc p{margin-top:10px;color:var(--muted);font-size:14px;line-height:1.55;position:relative;z-index:1}
+
+/* ГАЛЕРЕЯ */
+.gal{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(10px,1.3vw,16px)}
+.gal figure{position:relative;overflow:hidden;border-radius:var(--r);background:var(--bg2)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease),filter .5s}
+.gal figure:hover img{transform:scale(1.06);filter:brightness(1.08)}
+.gal figcaption{position:absolute;left:15px;right:15px;bottom:13px;font-size:12px;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--ink);opacity:0;transform:translateY(7px);transition:.42s var(--ease);z-index:2}
+.gal figure::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(23,13,27,.88));
+  opacity:0;transition:opacity .42s}
+.gal figure:hover::after,.gal figure:hover figcaption{opacity:1}
+.gal figure:hover figcaption{transform:none}
+.g1{grid-column:span 7;aspect-ratio:16/10}
+.g2{grid-column:span 5;aspect-ratio:4/5}
+.g3{grid-column:span 5;aspect-ratio:4/5}
+.g4{grid-column:span 7;aspect-ratio:16/10}
+
+/* ШАГИ */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.4vw,30px);margin-top:clamp(24px,3vw,38px)}
+.step{padding-top:20px;border-top:2px solid var(--line);transition:border-color .4s}
+.step:hover{border-top-color:var(--pink)}
+.step b{display:block;font-family:'PT Serif',serif;font-size:clamp(28px,3.2vw,42px);font-weight:400;
+  color:var(--pink);line-height:1;font-style:italic}
+.step strong{display:block;margin-top:12px;font-size:15.5px;font-weight:600}
+.step span{display:block;margin-top:6px;color:var(--muted);font-size:13.5px;line-height:1.5}
+
+/* ПОЧЕМУ */
+.why{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.why div{background:var(--bg);padding:clamp(24px,3.4vw,44px);transition:background .4s}
+.why div:hover{background:var(--bg2)}
+.why h3{font-size:16.5px;font-weight:600;display:flex;align-items:center;gap:11px}
+.why h3::before{content:'';width:7px;height:7px;background:var(--pink);transform:rotate(45deg);flex:0 0 7px}
+.why p{margin-top:9px;color:var(--muted);font-size:14.5px}
+
+/* FAQ */
+.faq{border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line);padding:0}
+summary{cursor:pointer;list-style:none;padding:clamp(18px,2.4vw,26px) 0;display:flex;justify-content:space-between;
+  align-items:baseline;gap:20px;font-size:clamp(15.5px,1.5vw,18px);font-weight:400;transition:color .3s}
+summary::-webkit-details-marker{display:none}
+summary:hover{color:var(--pink)}
+summary::after{content:'+';color:var(--pink);font-size:22px;line-height:1;transition:transform .3s;flex:0 0 auto}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding-bottom:clamp(18px,2.4vw,26px);color:var(--muted);max-width:62ch;font-size:14.5px}
+
+/* ФОРМА */
+.form-box{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4.4vw,64px);align-items:start;
+  background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:clamp(26px,3.6vw,48px)}
+.form-box .info-list{list-style:none;margin-top:24px;border-top:1px solid var(--line)}
+.form-box .info-list li{display:flex;justify-content:space-between;gap:14px;padding:13px 0;
+  border-bottom:1px solid var(--line);font-size:14.5px}
+.form-box .info-list li span:first-child{color:var(--muted)}
+.form-box .info-list a{border-bottom:1px solid var(--pink)}
+.form{display:grid;gap:11px}
+.form input,.form select{width:100%;min-height:52px;padding:0 17px;background:var(--bg);color:var(--ink);
+  border:1px solid var(--line);border-radius:var(--r);font-family:'Onest',sans-serif;font-size:15px;
+  font-weight:300;transition:.3s}
+.form input:focus,.form select:focus{outline:0;border-color:var(--pink)}
+.form input::placeholder{color:#6E5E75}
+.form .btn{width:100%;margin-top:6px}
+.form-note{font-size:12.5px;color:var(--muted);margin-top:2px}
+.thanks{display:none;padding:20px;border:1px solid var(--pink);border-radius:var(--r);color:var(--pink);font-size:15px}
+.thanks.on{display:block}
+.form.off{display:none}
+
+/* ФИНАЛ */
+.final{position:relative;overflow:hidden;padding:clamp(78px,12vw,160px) var(--gut);text-align:center}
+.final::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 0%,rgba(230,67,140,.18),transparent 62%);pointer-events:none}
+.final-in{position:relative;z-index:2;max-width:700px;margin:0 auto}
+.final h2{font-size:clamp(32px,5.4vw,68px)}
+.final p{margin-top:16px;color:var(--muted)}
+.final-acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+
+.foot{padding:32px var(--gut);border-top:1px solid var(--line);display:flex;justify-content:space-between;
+  gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.foot b{color:var(--ink);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.07s}.d2{transition-delay:.14s}.d3{transition-delay:.21s}.d4{transition-delay:.28s}
+
+@media(max-width:1020px){
+  .hero-in{grid-template-columns:1fr}
+  .stamp-wrap{max-width:340px;margin:0 auto}
+  .svc{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .gal{grid-template-columns:repeat(6,1fr)}
+  .g1{grid-column:span 6;aspect-ratio:16/10}
+  .g2,.g3{grid-column:span 3;aspect-ratio:1/1}
+  .g4{grid-column:span 6;aspect-ratio:16/10}
+  .form-box{grid-template-columns:1fr}
+}
+@media(max-width:780px){
+  .nav-links,.nav .btn{display:none}
+  .burger{display:flex}
+  .nav-links.open{display:flex;position:fixed;inset:64px 0 auto 0;flex-direction:column;gap:2px;
+    background:var(--bg);padding:18px var(--gut) 26px;border-bottom:1px solid var(--line);z-index:85}
+  .hero{min-height:auto;padding-top:118px}
+  .hero-acts .btn{flex:1 1 100%}
+  .svc,.steps,.why{grid-template-columns:1fr}
+  .foot{flex-direction:column;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  .stamp,.ticker-track{animation:none}
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="mark" href="#top">Маджента</a>
+  <nav aria-label="Навигация">
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#svc">Услуги</a></li>
+      <li><a href="#work">Работы</a></li>
+      <li><a href="#how">Как заказать</a></li>
+      <li><a href="#faq">Вопросы</a></li>
+      <li><a href="#order">Контакты</a></li>
+    </ul>
+  </nav>
+  <a class="tel" href="tel:+73912711511">+7 391 271-15-11</a>
+  <a class="btn btn-fill" href="#order">Заказать</a>
+  <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<main>
+
+<section class="hero" id="top">
+  <div class="hero-in">
+    <div>
+      <div class="eyebrow">Студия печати · Красноярск · Крупской 26Б</div>
+      <h1>Печати и штампы — <em>в день обращения</em></h1>
+      <p class="hero-lede">Делаем по вашему эскизу или восстанавливаем по оттиску. Печати организаций, штампы, факсимиле. Срочные заказы берём сегодня.</p>
+      <div class="hero-acts">
+        <a class="btn btn-fill" href="#order">Оставить заявку</a>
+        <a class="btn btn-line" href="tel:+73912711511">Позвонить</a>
+      </div>
+      <div class="hero-facts">
+        <div class="fact"><span>Изготовление</span><b>срочное</b></div>
+        <div class="fact"><span>Часы</span><b>пн–пт 9:00–17:00</b></div>
+        <div class="fact"><span>Забрать</span><b>самовывоз</b></div>
+      </div>
+    </div>
+    <div class="stamp-wrap">
+      <div class="stamp">
+        <div class="stamp-txt">
+          <b>Маджента</b>
+          <span>студия печати</span>
+          <i>Красноярск · с 09:00</i>
+        </div>
+      </div>
+      <div class="seal-mark"></div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Печати организаций</span><span>Штампы</span><span>Факсимиле</span><span>По эскизу заказчика</span><span>Восстановление по оттиску</span><span>Срочно в день обращения</span><span>Для ИП</span>
+    <span>Печати организаций</span><span>Штампы</span><span>Факсимиле</span><span>По эскизу заказчика</span><span>Восстановление по оттиску</span><span>Срочно в день обращения</span><span>Для ИП</span>
+  </div>
+</div>
+
+<section class="sec" id="svc">
+  <div class="head rv">
+    <div class="lbl">Услуги</div>
+    <h2>Что мы <em>делаем</em></h2>
+    <p>Работаем по заявке: приносите готовый макет или оттиск, либо описываете, что нужно.</p>
+  </div>
+  <div class="svc">
+    <article class="rv"><span class="n">01</span><h3>Печать по вашему эскизу</h3><p>Приносите макет в любом виде — сверстаем и изготовим.</p></article>
+    <article class="rv d1"><span class="n">02</span><h3>Восстановление по оттиску</h3><p>Стёрлась или потерялась — сделаем заново с прежней формы.</p></article>
+    <article class="rv d2"><span class="n">03</span><h3>Факсимиле</h3><p>Подпись руководителя в виде оттиска для документов.</p></article>
+    <article class="rv"><span class="n">04</span><h3>Штамп организации</h3><p>Угловой, линейный, для внутренних документов.</p></article>
+    <article class="rv d1"><span class="n">05</span><h3>Печать для ИП</h3><p>Круглая печать индивидуального предпринимателя.</p></article>
+    <article class="rv d2"><span class="n">06</span><h3>Срочный заказ</h3><p>Приняли утром — заберёте в тот же день, если успеваем по времени.</p></article>
+  </div>
+</section>
+
+<section class="sec" id="work" style="padding-top:0">
+  <div class="head rv">
+    <div class="lbl">Работы</div>
+    <h2>Как это <em>выглядит</em></h2>
+    <p>Оснастка, оттиски и готовые изделия.</p>
+  </div>
+  <div class="gal">
+    <figure class="g1 rv"><img src="img/tools.jpg" alt="Набор ручных штампов" width="1400" height="875" loading="lazy"><figcaption>Ручные штампы и оснастка</figcaption></figure>
+    <figure class="g2 rv d1"><img src="img/seal.jpg" alt="Оттиск круглой печати" width="1400" height="1750" loading="lazy"><figcaption>Оттиск круглой печати</figcaption></figure>
+    <figure class="g3 rv d1"><img src="img/facsimile.jpg" alt="Оснастка для печати" width="1400" height="1750" loading="lazy"><figcaption>Оснастка с латунными деталями</figcaption></figure>
+    <figure class="g4 rv d2"><img src="img/workshop.jpg" alt="Рабочий стол мастерской" width="1400" height="875" loading="lazy"><figcaption>Мастерская</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="head rv">
+    <div class="lbl">Как заказать</div>
+    <h2>Четыре <em>шага</em></h2>
+  </div>
+  <div class="steps">
+    <div class="step rv"><b>01</b><strong>Свяжитесь</strong><span>Позвоните или напишите в мессенджер.</span></div>
+    <div class="step rv d1"><b>02</b><strong>Опишите задачу</strong><span>Пришлите эскиз, оттиск или скажите, что нужно.</span></div>
+    <div class="step rv d2"><b>03</b><strong>Согласуйте</strong><span>Уточним детали и срок. Срочные берём в работу сразу.</span></div>
+    <div class="step rv d3"><b>04</b><strong>Заберите</strong><span>Самовывоз по адресу Крупской 26Б, пн–пт до 17:00.</span></div>
+  </div>
+</section>
+
+<div class="why">
+  <div class="rv"><h3>Срочное изготовление</h3><p>Берём заказы, которые нужны сегодня. Условия уточняйте по телефону.</p></div>
+  <div class="rv d1"><h3>По вашему эскизу</h3><p>Не заставляем выбирать из готовых шаблонов.</p></div>
+  <div class="rv d2"><h3>Восстановление по оттиску</h3><p>Если печать стёрлась — изготовим новую с тем же содержимым.</p></div>
+  <div class="rv d3"><h3>Ответ на звонок</h3><p>В рабочее время отвечаем сами, без автоответчиков.</p></div>
+</div>
+
+<section class="sec" id="faq">
+  <div class="head rv">
+    <div class="lbl">Вопросы</div>
+    <h2>Частые <em>вопросы</em></h2>
+  </div>
+  <div class="faq rv">
+    <details><summary>Сколько стоит печать?</summary><p>Зависит от типа и размера. Точную стоимость скажем по телефону после уточнения деталей.</p></details>
+    <details><summary>Можно ли сделать сегодня?</summary><p>Да, срочные заказы принимаем. Уточните время по телефону — успеваем ли к вашему сроку.</p></details>
+    <details><summary>Что нужно прислать?</summary><p>Эскиз в любом формате, скан оттиска или просто описание: название организации, реквизиты, что должно быть написано.</p></details>
+    <details><summary>Делаете печати для ИП?</summary><p>Да, круглые печати индивидуального предпринимателя.</p></details>
+    <details><summary>Где забрать?</summary><p>Красноярск, ул. Крупской, 26Б. Работаем пн–пт с 9:00 до 17:00.</p></details>
+  </div>
+</section>
+
+<section class="sec" id="order" style="padding-top:0">
+  <div class="form-box rv">
+    <div>
+      <div class="lbl">Заявка</div>
+      <h2 style="font-size:clamp(24px,3.2vw,40px)">Оставьте телефон</h2>
+      <p style="margin-top:14px;color:var(--muted)">Перезвоним и уточним детали: тип печати, размер, срок.</p>
+      <ul class="info-list">
+        <li><span>Адрес</span><span>ул. Крупской, 26Б</span></li>
+        <li><span>Телефон</span><span><a href="tel:+73912711511">+7 391 271-15-11</a></span></li>
+        <li><span>Мобильный</span><span><a href="tel:+79638191913">+7 963 819-19-13</a></span></li>
+        <li><span>Почта</span><span><a href="mailto:magenta_krsk@mail.ru">magenta_krsk@mail.ru</a></span></li>
+        <li><span>Часы</span><span>пн–пт 9:00–17:00</span></li>
+      </ul>
+    </div>
+    <div>
+      <form class="form" id="orderForm">
+        <input type="text" name="name" placeholder="Как вас зовут" required>
+        <input type="tel" name="phone" placeholder="Телефон" required>
+        <select name="type" required>
+          <option value="">Что нужно</option>
+          <option>Печать организации</option>
+          <option>Печать для ИП</option>
+          <option>Штамп</option>
+          <option>Факсимиле</option>
+          <option>Восстановление по оттиску</option>
+          <option>Не знаю, объясню по телефону</option>
+        </select>
+        <select name="urgency">
+          <option value="">Срок</option>
+          <option>Срочно, сегодня</option>
+          <option>В ближайшие дни</option>
+          <option>Не срочно</option>
+        </select>
+        <button class="btn btn-fill" type="submit">Отправить заявку</button>
+        <p class="form-note">Демо-форма: заявка никуда не уходит. Для связи — телефон или почта.</p>
+      </form>
+      <div class="thanks" id="thanks">Спасибо. Перезвоним и уточним детали. Если срочно — <a href="tel:+73912711511" style="color:var(--pink);border-bottom:1px solid var(--pink)">+7 391 271-15-11</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="contacts">
+  <div class="final-in">
+    <h2 class="rv">Нужна печать <em>сегодня?</em></h2>
+    <p class="rv d1">Позвоните в рабочее время — скажем, успеваем ли к вашему сроку.</p>
+    <div class="final-acts rv d2">
+      <a class="btn btn-fill" href="tel:+73912711511">+7 391 271-15-11</a>
+      <a class="btn btn-line" href="https://vk.ru/magenta_tipografia" target="_blank" rel="noopener">ВКонтакте</a>
+      <a class="btn btn-line" href="https://t.me/+79631819131" target="_blank" rel="noopener">Telegram</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <b>Маджента</b>
+  <span>студия печати · Красноярск, Крупской 26Б</span>
+  <span>демо-макет · студия VLP</span>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var items=[].slice.call(document.querySelectorAll('.rv'));
+  function reveal(){
+    var vh=window.innerHeight||document.documentElement.clientHeight;
+    for(var i=items.length-1;i>=0;i--){
+      var r=items[i].getBoundingClientRect();
+      if(r.top<vh*0.9&&r.bottom>0){items[i].classList.add('in');items.splice(i,1);}
+    }
+  }
+  var nav=document.getElementById('nav');
+  function onScroll(){if(nav)nav.classList.toggle('on',window.scrollY>40);reveal();}
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  onScroll();setTimeout(reveal,120);
+
+  var burger=document.getElementById('burger'),links=document.getElementById('navLinks');
+  if(burger&&links){
+    burger.addEventListener('click',function(){
+      var open=burger.getAttribute('aria-expanded')==='true';
+      burger.setAttribute('aria-expanded',open?'false':'true');
+      links.classList.toggle('open',!open);
+    });
+    links.addEventListener('click',function(e){
+      if(e.target.tagName==='A'){links.classList.remove('open');burger.setAttribute('aria-expanded','false');}
+    });
+  }
+
+  var form=document.getElementById('orderForm'),thanks=document.getElementById('thanks');
+  if(form){form.addEventListener('submit',function(e){e.preventDefault();form.classList.add('off');thanks.classList.add('on');});}
+
+  if('IntersectionObserver' in window){
+    var obs=new IntersectionObserver(function(en){
+      en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');obs.unobserve(x.target);}});
+    },{threshold:0.1});
+    document.querySelectorAll('.rv:not(.in)').forEach(function(el){obs.observe(el);});
+  }
+})();
+</script>
+</body>
+</html>
