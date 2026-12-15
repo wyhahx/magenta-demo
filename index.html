@@ -266,6 +266,14 @@ details p{padding-bottom:clamp(18px,2.4vw,26px);color:var(--muted);max-width:62c
   .lu-hint{display:none;}
 }
 </style>
+
+<style id="uq-mag-css">
+.uq-stamp{position:fixed;right:16px;bottom:16px;z-index:50;width:92px;height:92px;color:#E6438C;opacity:.92;cursor:pointer;background:none;border:0;padding:0;will-change:transform}
+.uq-stamp svg{width:100%;height:100%;display:block;overflow:visible}
+.uq-stamp__in{transform-origin:50% 50%;will-change:transform}
+.uq-stamp__text{font-family:'Onest',system-ui,sans-serif;font-size:10.5px;letter-spacing:2px;fill:currentColor;text-transform:uppercase}
+@media (max-width:560px){.uq-stamp{width:64px;height:64px}}
+</style>
 </head>
 <body>
 
@@ -594,6 +602,39 @@ details p{padding-bottom:clamp(18px,2.4vw,26px);color:var(--muted);max-width:62c
   window.addEventListener('scroll', function(){ window.requestAnimationFrame(onProg); }, { passive: true });
   window.addEventListener('resize', onProg);
   onProg();
+})();
+</script>
+
+<script id="uq-mag-js">
+(function(){
+  var el = document.createElement('button');
+  el.type = 'button';
+  el.className = 'uq-stamp';
+  el.setAttribute('aria-label', 'Печать Маджента — нажмите');
+  el.innerHTML = '<svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="uqStampCircle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><g class="uq-stamp__in"><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width=".7"/><circle cx="60" cy="60" r="26" fill="none" stroke="currentColor" stroke-width="1"/><text class="uq-stamp__text"><textPath href="#uqStampCircle" startOffset="0">Маджента · печати и штампы · Красноярск · </textPath></text><text x="60" y="55" text-anchor="middle" font-size="13" font-family="Onest,system-ui,sans-serif" fill="currentColor">М</text><text x="60" y="68" text-anchor="middle" font-size="6.5" font-family="Onest,system-ui,sans-serif" fill="currentColor" letter-spacing="1.4">ПЕЧАТЬ</text></g></svg>';
+  document.body.appendChild(el);
+  var inner = el.querySelector('.uq-stamp__in');
+  function spin(){
+    var y = window.pageYOffset || 0;
+    el.style.transform = 'rotate(' + (y * 0.35).toFixed(1) + 'deg)';
+  }
+  window.addEventListener('scroll', spin, { passive: true });
+  spin();
+  var pressing = false;
+  el.addEventListener('click', function(){
+    if (pressing) return;
+    pressing = true;
+    var t0 = performance.now();
+    function tick(now){
+      var t = Math.min(1, (now - t0) / 320);
+      var s = 1 - Math.sin(t * Math.PI) * 0.14;
+      var r = -Math.sin(t * Math.PI) * 6;
+      inner.style.transform = 'scale(' + s.toFixed(3) + ') rotate(' + r.toFixed(1) + 'deg)';
+      if (t < 1) requestAnimationFrame(tick);
+      else { inner.style.transform = ''; pressing = false; }
+    }
+    requestAnimationFrame(tick);
+  });
 })();
 </script>
 </body>
